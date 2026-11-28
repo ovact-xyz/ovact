@@ -4,6 +4,8 @@ import { ETH_USD_FEED } from "@/config/chainfacts";
 import { CONTRACTS, bookLive } from "@/config/contracts";
 import { FEED_ABI } from "@/lib/abi";
 import { rpcBatch } from "@/lib/server/chainread";
+import { runtimeMatches } from "@/lib/codematch";
+import artifacts from "@/lib/contracts/artifacts.json";
 
 /* Light live facts for every page: head block and its time, average block time over the last 100,000 blocks, gas price,
  * Chainlink ETH/USD, and whether the paper book has code. */
@@ -15,6 +17,8 @@ export type ChainSnapshot = {
   gasPriceWei: string | null;
   ethUsd: { price: number; updatedAt: number; feed: string } | null;
   bookCode: boolean | null;
+  /** The book's code on chain equals the runtime in src/lib/contracts/artifacts.json (null: not deployed or not read). */
+  bookRuntimeMatch: boolean | null;
   readAt: number;
 };
 
@@ -51,6 +55,7 @@ export async function readSnapshot(): Promise<ChainSnapshot> {
     gasPriceWei: typeof r[0] === "string" ? BigInt(r[0]).toString() : null,
     ethUsd,
     bookCode: bookLive() ? has(r[3]) : null,
+    bookRuntimeMatch: bookLive() ? runtimeMatches(r[3], artifacts.contracts.OvactPaperBook.runtime) : null,
     readAt: Date.now(),
   };
 }

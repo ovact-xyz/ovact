@@ -1,4 +1,4 @@
-import { BRAND, CHAIN, TOKEN } from "@/config/brand";
+import { BRAND, CHAIN, TOKEN, hasGithub } from "@/config/brand";
 import { CONTRACTS, CONTRACT_NAME, bookLive } from "@/config/contracts";
 import { BOOK_FEEDS } from "@/config/feeds";
 import { MARKETS, MARKETS_RESOLVED_AT } from "@/config/markets.generated";
@@ -34,7 +34,10 @@ export async function GET(request: Request) {
             address: CONTRACTS.book,
             deployBlock: CONTRACTS.block,
             deployTx: CONTRACTS.tx || null,
+            explorer: `${CHAIN.explorer}/address/${CONTRACTS.book}`,
             hasCode: snap?.bookCode ?? null,
+            runtimeMatchesSource: snap?.bookRuntimeMatch ?? null,
+            verify: `npm run verify-deployment -- --book ${CONTRACTS.book} --book-tx ${CONTRACTS.tx}`,
             runsCommitted: book?.count ?? null,
             runsSettled: book?.tally?.settled ?? null,
             notebooks: book?.notebooks ?? null,
@@ -47,7 +50,7 @@ export async function GET(request: Request) {
       }),
       marketsResolvedAtBlock: MARKETS_RESOLVED_AT,
       token: { ticker: BRAND.ticker, address: TOKEN.isLive ? BRAND.ca : null, status: TOKEN.isLive ? "live" : "not launched (TBA)" },
-      source: { commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.NEXT_PUBLIC_BUILD_COMMIT || null, repository: null },
+      source: { commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.NEXT_PUBLIC_BUILD_COMMIT || null, repository: hasGithub ? BRAND.github : null },
       model: { premium: "Black-Scholes European put, model version 1", execution: "paper only, no venue, no real money" },
       readAt: Date.now(),
     },

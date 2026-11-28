@@ -5,16 +5,16 @@ import { BRAND, isAddress } from "@/config/brand";
  *   book  OvactPaperBook (+ internal library OvactPayoffMath, inlined): forward-test commitments of paper Protective Put runs.
  *         Reads entry prices from the Chainlink feeds fixed at deployment (src/config/feeds.ts), settles from the round current
  *         at expiry, keeps running tallies per author and per notebook. Holds no funds; no owner, admin, fee or upgrade.
- * NOT DEPLOYED YET: the owner deploys it from the local /deploy page, then puts the address, block and tx here.
+ * Deployed 28 Nov 2026 by 0xb7b2804754469c720cdb42f2fbd22910c809dee6; verify-deployment MATCH and verified on Blockscout.
  * Check a deployment yourself: `npm run verify-deployment -- --book <address> --book-tx <tx>` prints MATCH.
  * Everything else on the site (the run log, the model, the feeds) works without it.
  */
 const DEPLOYED = {
-  book: "TBA",
+  book: "0x370381d9829fc31f246b27a9eb77900604c11f4d",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 124873713,
   /** Creation transaction. */
-  tx: "",
+  tx: "0xcb6432c34a6d835231c8e4d9e450c04fe6af3974501ae27f239df422cba478d0",
 };
 
 /**

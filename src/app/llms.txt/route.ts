@@ -1,4 +1,4 @@
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { CONTRACTS, bookLive } from "@/config/contracts";
 import { MARKETS } from "@/config/markets.generated";
 
@@ -19,7 +19,9 @@ export function GET() {
     `Forward tests: GET ${BRAND.url}/api/book`,
     `Proof (chain id, head block, contract, counts, commit): GET ${BRAND.url}/api/proof`,
     `Method: ${BRAND.url}/method`,
-    `OvactPaperBook: ${bookLive() ? CONTRACTS.book : "not deployed yet"}`,
+    `OvactPaperBook: ${bookLive() ? `${CONTRACTS.book} (deploy block ${CONTRACTS.block}, ${CHAIN.explorer}/address/${CONTRACTS.book})` : "not deployed yet"}`,
+    ...(hasGithub ? [`Source code: ${BRAND.github}`] : []),
+    ...(BRAND.hasX ? [`X: ${BRAND.x}`] : []),
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
 }
