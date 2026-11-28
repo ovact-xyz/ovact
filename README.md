@@ -49,7 +49,7 @@ forge test --match-contract Fork --fork-url https://rpc.mainnet.chain.robinhood.
 
 ### What was checked for this snapshot
 
-2026-11-28 (UTC), Node.js 25.8.2, forge 1.5.1: typecheck exit 0; `npm test` 33 pass / 0 fail (engine on real ETH rounds, Black-Scholes reference values, relay, rate limit, deployment checker); `next build` 22 routes; `forge test --no-match-contract Fork` 23 passed (20 unit and fuzz tests, 1,024 runs per fuzz test, plus 3 invariants); fork tests 3 passed against the six real feeds; browser tests on a local fork of Robinhood Chain (chain id 4663) with injected test wallets: commit, refusal shown before signing, notebook, settle by a second wallet. The browser tests are not part of this repository.
+2026-11-28 (UTC), Node.js 25.8.2, forge 1.5.1: typecheck exit 0; `npm test` 35 pass / 0 fail (engine on real ETH rounds, Black-Scholes reference values, relay, rate limit, deployment checker); `next build` 22 routes; `forge test --no-match-contract Fork` 23 passed (20 unit and fuzz tests, 1,024 runs per fuzz test, plus 3 invariants); fork tests 3 passed against the six real feeds; browser tests on a local fork of Robinhood Chain (chain id 4663) with injected test wallets: commit, refusal shown before signing, notebook, settle by a second wallet. The browser tests are not part of this repository.
 
 ## Look at the site
 

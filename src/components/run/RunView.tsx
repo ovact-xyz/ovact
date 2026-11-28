@@ -1,6 +1,7 @@
 import { explorerAddress } from "@/config/brand";
 import { RULES, type RunResult } from "@/lib/engine/run";
 import { Tag } from "@/components/site/Kicker";
+import { hedgeNetText, proxyRoundId } from "@/lib/format";
 import { RunChart } from "@/components/run/RunChart";
 
 /* The evaluation of one run: totals next to holding alone, the chart, and the decision log with every rule and input. */
@@ -16,6 +17,8 @@ const tone = (n: number) => (n > 0.0001 ? "pos" : n < -0.0001 ? "neg" : "");
 export function RunView({ run, market, source }: { run: RunResult; market: MarketInfo; source: SourceInfo }) {
   const t = run.totals;
   const diff = t.hedged - t.hold;
+  // The entry step of this run, as anyone can re-read it on chain: getRoundData(proxy round id) on the feed proxy.
+  const entry = run.steps[0];
   return (
     <div className="grid grid-cols-1 gap-6" data-testid="run-result">
       <div className="panel">
@@ -54,7 +57,7 @@ export function RunView({ run, market, source }: { run: RunResult; market: Marke
           <div className="stat">
             <div className="k">Puts paid out</div>
             <div className="v num">{usd(t.payouts)}</div>
-            <div className="s">net cost of the hedge {usd(t.premiums - t.payouts)}</div>
+            <div className="s">{hedgeNetText(t.premiums, t.payouts)}</div>
           </div>
           <div className="stat">
             <div className="k">Largest drop, alone</div>
@@ -147,6 +150,17 @@ export function RunView({ run, market, source }: { run: RunResult; market: Marke
             </li>
           ))}
         </ol>
+        {entry ? (
+          <p className="fine mt-4" data-testid="reproduce">
+            <b>Reproduce:</b> {entry.rule} used Chainlink round {entry.roundId} (proxy round id{" "}
+            <span className="num">{proxyRoundId(market.phase, entry.roundId)}</span>) on the {market.description} feed{" "}
+            <a className="link" href={explorerAddress(market.feed)} target="_blank" rel="noreferrer">
+              {market.feed}
+            </a>{" "}
+            = {usd(entry.price)}, updated {day(entry.roundAt)}. Check it with eth_call getRoundData(
+            {proxyRoundId(market.phase, entry.roundId)}) on that address.
+          </p>
+        ) : null}
       </div>
 
       <div className="panel" data-testid="run-source">

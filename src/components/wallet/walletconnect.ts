@@ -1,6 +1,7 @@
 "use client";
 
 import { BRAND, CHAIN } from "@/config/brand";
+import { siteDescription } from "@/config/contracts";
 import { WALLETCONNECT_PROJECT_ID } from "@/config/wallets";
 
 /* WalletConnect as a plain EIP-1193 provider, so the rest of the wallet code
@@ -28,7 +29,7 @@ function load(): Promise<WcProvider> {
       showQrModal: true,
       metadata: {
         name: BRAND.name,
-        description: BRAND.description,
+        description: siteDescription(),
         url: window.location.origin,
         icons: [`${window.location.origin}/icon.png`],
       },

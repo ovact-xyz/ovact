@@ -97,3 +97,19 @@ export function blockSpan(blocks: number) {
   if (hours < 48) return `about ${Math.round(hours)} hours`;
   return `about ${Math.round(hours / 24)} days`;
 }
+
+/**
+ * Net result of the hedge, worded by sign: premiums above payouts is a cost, payouts above premiums is a gain.
+ * Never a negative "cost".
+ */
+export function hedgeNetText(premiums: number, payouts: number): string {
+  const net = premiums - payouts;
+  const amount = `$${Math.abs(net).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (Math.abs(net) < 0.005) return "the puts paid back their premiums: net $0.00";
+  return net > 0 ? `net cost of the hedge ${amount}` : `net gain from the hedge ${amount}`;
+}
+
+/** Chainlink proxy round id: phase above the 64-bit aggregator round (the id getRoundData takes on the proxy). */
+export function proxyRoundId(phase: number, aggregatorRound: number): string {
+  return ((BigInt(phase) << BigInt(64)) | BigInt(aggregatorRound)).toString();
+}

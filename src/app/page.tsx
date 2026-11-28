@@ -252,9 +252,9 @@ export default async function Home() {
               <Kicker label="Forward tests on chain" />
               <h2 className="h2 mx-auto mt-5 max-w-[760px]">Commit before you know the answer.</h2>
               <p className="lead mx-auto mt-5 max-w-[700px]">
-                Backtests can be re-run until they look good. In OvactPaperBook a run is committed before expiry, the contract reads the
-                entry price from the Chainlink feed itself, and anyone settles it after expiry from the round that was current then. No
-                funds, no cancel, every result counted.
+                Backtests can be re-run until they look good. {bookLive() ? "In OvactPaperBook" : "Once OvactPaperBook is deployed,"} a run is
+                committed before expiry, the contract reads the entry price from the Chainlink feed itself, and anyone settles it after
+                expiry from the round that was current then. No funds, no cancel, every result counted.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
                 <Tag kind={bookLive() ? "proto" : "concept"}>{bookLive() ? `Live at ${CONTRACTS.book.slice(0, 8)}…` : "Contract not deployed yet"}</Tag>

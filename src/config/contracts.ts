@@ -1,4 +1,4 @@
-import { isAddress } from "@/config/brand";
+import { BRAND, isAddress } from "@/config/brand";
 
 /*
  * Ovact's own contract on Robinhood Chain (chain 4663).
@@ -35,3 +35,12 @@ function testOverride(): typeof DEPLOYED | null {
 export const CONTRACTS = testOverride() ?? DEPLOYED;
 export const bookLive = () => isAddress(CONTRACTS.book);
 export const CONTRACT_NAME = "OvactPaperBook" as const;
+
+/** The on-chain forward-test claim, worded from the deploy state so no copy promises a contract that is not live yet. */
+export const forwardClaim = () =>
+  bookLive()
+    ? "A forward test can be committed on chain before expiry, so its result cannot be picked afterwards."
+    : `Forward tests are committed on chain once ${CONTRACT_NAME} is deployed.`;
+
+/** BRAND.description plus the forward-test sentence that matches the deploy state. */
+export const siteDescription = () => `${BRAND.description} ${forwardClaim()}`;

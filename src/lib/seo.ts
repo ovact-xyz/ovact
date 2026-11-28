@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { forwardClaim, siteDescription } from "@/config/contracts";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
 export const OG_V = "4933a853";
 export const OG_ALT = `${BRAND.name}: ${BRAND.slogan} ${BRAND.tagline}`;
 
 export const HOME_TITLE = `${BRAND.name} | ${BRAND.slogan.replace(/\.$/, "")}`;
-export const HOME_DESCRIPTION = `A rule-based Protective Put agent run over real Chainlink prices on ${BRAND.chainName}: every decision with the rule that fired, its inputs and its modelled cost, next to simply holding. Paper only; forward tests can be committed on chain before expiry.`;
+export const HOME_DESCRIPTION = `A rule-based Protective Put agent run over real Chainlink prices on ${BRAND.chainName}: every decision with the rule that fired, its inputs and its modelled cost, next to simply holding. Paper only. ${forwardClaim()}`;
 
 /**
  * Per-route metadata in one shape: a unique title, a description written for
@@ -35,7 +36,7 @@ export function pageMeta({
     description,
     alternates: { canonical: url },
     openGraph: { type, url, siteName: BRAND.name, title, description, locale: "en_US", images },
-    twitter: { card: "summary_large_image", site: BRAND.xHandle, creator: BRAND.xHandle, title, description, images: [{ url: `/twitter-image.jpg?v=${OG_V}`, alt: OG_ALT }] },
+    twitter: { card: "summary_large_image", ...(BRAND.hasX ? { site: BRAND.xHandle, creator: BRAND.xHandle } : {}), title, description, images: [{ url: `/twitter-image.jpg?v=${OG_V}`, alt: OG_ALT }] },
     robots: noindex ? { index: false, follow: true } : undefined,
   };
 }
@@ -72,8 +73,8 @@ export const siteLd = [
     url: BRAND.url,
     logo: `${BRAND.url}/icon.png`,
     // Only real profiles: the GitHub link joins once the public repository exists.
-    sameAs: [BRAND.x, ...(hasGithub ? [BRAND.github] : [])],
-    description: BRAND.description,
+    sameAs: [...(BRAND.hasX ? [BRAND.x] : []), ...(hasGithub ? [BRAND.github] : [])],
+    description: siteDescription(),
   },
   {
     "@context": "https://schema.org",
@@ -93,7 +94,7 @@ export const appLd = {
   url: BRAND.url,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any (web browser)",
-  description: `Paper options strategy runs on ${CHAIN.name}: a rule-based Protective Put agent over Chainlink prices, Black-Scholes premiums from visible inputs, a decision log per step, and on-chain forward-test commitments.`,
+  description: `Paper options strategy runs on ${CHAIN.name}: a rule-based Protective Put agent over Chainlink prices, Black-Scholes premiums from visible inputs, a decision log per step. ${forwardClaim()}`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${BRAND.url}/#org` },
 };

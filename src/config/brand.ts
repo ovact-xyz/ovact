@@ -8,9 +8,9 @@ const CA: string = "TBA";
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
  * out of search with noindex) instead of redirecting to a domain that does not serve the site.
- * DNS 28 Nov 2026 (DoH): ovact.xyz has no NS or A record yet.
+ * 28 Nov 2026: ovact.xyz serves this deployment on Vercel (www redirects to the apex).
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
@@ -22,7 +22,7 @@ const SLUG = "ovact";
 const TICKER = "OVACT";
 const DOMAIN = "ovact.xyz";
 /** X account of the project (the owner's handle, exactly as written in the order). */
-const X_HANDLE = "ovact";
+const X_HANDLE = "ovactxyz";
 
 export const BRAND = {
   name: NAME,
@@ -38,11 +38,12 @@ export const BRAND = {
   tagline: "Rule-based agents, clear decision logs.",
   category: "Paper options strategy runs with decision logs",
   chainName: "Robinhood Chain",
-  description: `${NAME} runs a rule-based Protective Put agent over real Chainlink prices on Robinhood Chain and writes down every step: the rule that fired, the inputs it used and what it cost, next to simply holding. Premiums are modelled with Black-Scholes from inputs you can see and change, never quoted. Paper only: no venue, no real money. A forward test can be committed on chain before expiry, so its result cannot be picked afterwards.`,
+  description: `${NAME} runs a rule-based Protective Put agent over real Chainlink prices on Robinhood Chain and writes down every step: the rule that fired, the inputs it used and what it cost, next to simply holding. Premiums are modelled with Black-Scholes from inputs you can see and change, never quoted. Paper only: no venue, no real money.`,
   x: `https://x.com/${X_HANDLE}`,
-  xHandle: `@${X_HANDLE}`,
+  hasX: X_HANDLE.length > 0,
+  xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   // Public source repository.
-  github: "https://github.com/",
+  github: "https://github.com/ovact-xyz/ovact",
   ca: CA,
 } as const;
 
