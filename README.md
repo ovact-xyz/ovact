@@ -104,7 +104,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$OVACT is the community token of Ovact on Robinhood Chain. Contract address: announced on https://ovact.xyz at launch. It has no promised value. Planned token features (longer history, many scenarios at once, more agent capacity) are concepts and not built; everything above works without the token.
+$OVACT is the community token of Ovact on Robinhood Chain. Contract address: `0x163123cb80ed0f7726c37284cfdf743d7f611a79` (launched on Pons, https://ovact.xyz/token). It has no promised value. Planned token features (longer history, many scenarios at once, more agent capacity) are concepts and not built; everything above works without the token.
 
 ## Deploy your own
 
